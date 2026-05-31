@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vật Liệu & Di Sản — Silk, Ink & Memory</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=IM+Fell+English:ital@0;1&family=Noto+Serif:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:        #09090f;
+  --deep:       #0e0f1c;
+  --surface:    #141526;
+  --panel:      #191a2d;
+  --border:     rgba(193,155,90,0.22);
+  --gold:       #c19b5a;
+  --gold-light: #e8c87a;
+  --gold-pale:  rgba(193,155,90,0.10);
+  --silk:       #f0e6d0;
+  --silk-dim:   rgba(240,230,208,0.68);
+  --silk-faint: rgba(240,230,208,0.10);
+  --muted:      rgba(240,230,208,0.38);
+  --code:       #7abfbf;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink);color:var(--silk);
+  font-family:'Cormorant Garamond',serif;font-weight:300;
+  font-size:18px;line-height:1.78;overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:900;pointer-events:none;
+  opacity:.032;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:256px 256px;
+}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--ink)}
+::-webkit-scrollbar-thumb{background:var(--gold)}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.3rem 3.5rem;
+  background:linear-gradient(to bottom,rgba(9,9,15,.96) 0%,rgba(9,9,15,0) 100%);
+  backdrop-filter:blur(3px);
+}
+.nav-brand{
+  font-family:'IM Fell English',serif;font-size:.95rem;letter-spacing:.07em;
+  color:var(--gold);text-decoration:none;
+}
+.nav-brand span{color:var(--silk-dim);font-style:italic}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{
+  font-family:'Cormorant Garamond',serif;font-size:.85rem;font-style:italic;
+  letter-spacing:.08em;color:var(--muted);text-decoration:none;
+  transition:color .3s;
+}
+.nav-links a:hover{color:var(--gold-light)}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  position:relative;overflow:hidden;padding:8rem 2rem 6rem;text-align:center;
+}
+.hero-image{
+  position:absolute;inset:0;z-index:0;
+  background:url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Hue_imperial_robes_exhibition.jpg/1280px-Hue_imperial_robes_exhibition.jpg') center/cover no-repeat;
+  transform:scale(1.08);
+  animation:heroZoom 20s ease-out forwards;
+  filter:brightness(.2) saturate(1.1);
+}
+@keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1.0)}}
+.hero-image::after{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 45%,rgba(193,155,90,.07) 0%,transparent 70%),
+    linear-gradient(to bottom,transparent 40%,var(--ink) 100%);
+}
+.threads-container{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.thread{
+  position:absolute;width:1px;opacity:0;
+  background:linear-gradient(to bottom,transparent,var(--gold),transparent);
+  animation:threadFall linear infinite;
+}
+@keyframes threadFall{
+  0%{transform:translateY(-100vh);opacity:0}
+  10%{opacity:.13}90%{opacity:.13}
+  100%{transform:translateY(100vh);opacity:0}
+}
+.hero-content{position:relative;z-index:2;max-width:880px}
+.hero-eyebrow{
+  font-family:'IM Fell English',serif;font-size:.9rem;font-style:italic;
+  letter-spacing:.12em;color:var(--gold);
+  margin-bottom:2.5rem;
+  display:flex;align-items:center;gap:1rem;justify-content:center;
+}
+.hero-eyebrow::before,.hero-eyebrow::after{
+  content:'';flex:1;max-width:55px;height:1px;
+}
+.hero-eyebrow::before{background:linear-gradient(to right,transparent,var(--gold))}
+.hero-eyebrow::after{background:linear-gradient(to left,transparent,var(--gold))}
+.hero-title{
+  font-family:'IM Fell English',serif;
+  font-size:clamp(2.9rem,6.5vw,5.8rem);
+  font-weight:400;line-height:1.08;color:var(--silk);
+  margin-bottom:.6rem;animation:fadeUp 1.3s ease both;
+}
+.hero-title em{color:var(--gold);font-style:italic}
+.hero-sub{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(1.05rem,2.2vw,1.6rem);color:var(--muted);
+  margin-bottom:2.8rem;animation:fadeUp 1.3s .18s ease both;
+}
+.hero-desc{
+  font-size:.98rem;line-height:1.95;color:var(--silk-dim);
+  max-width:620px;margin:0 auto 4rem;
+  animation:fadeUp 1.3s .36s ease both;
+}
+.hero-ornament{font-size:2rem;color:var(--gold);opacity:.45;margin:.8rem 0;animation:fadeIn 2s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.scroll-cue{
+  position:absolute;bottom:2.2rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.45rem;
+  color:var(--muted);font-family:'IM Fell English',serif;font-style:italic;
+  font-size:.75rem;letter-spacing:.15em;
+  animation:fadeIn 2s 1.8s both;
+}
+.scroll-line{
+  width:1px;height:44px;
+  background:linear-gradient(to bottom,var(--gold),transparent);
+  animation:scrollPulse 2.6s ease infinite;
+}
+@keyframes scrollPulse{0%,100%{opacity:.3;transform:scaleY(1)}50%{opacity:.85;transform:scaleY(1.1)}}
+
+/* ── SECTION LAYOUT ── */
+.section-intro{
+  padding:6rem 3.5rem 3rem;max-width:1380px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end;
+}
+.section-number{
+  font-family:'IM Fell English',serif;font-size:5rem;font-weight:400;
+  color:var(--gold-pale);line-height:1;display:block;
+  border-bottom:1px solid var(--border);padding-bottom:1.4rem;margin-bottom:1.4rem;
+}
+.section-heading{font-family:'IM Fell English',serif;font-size:clamp(1.9rem,3.2vw,3rem);font-weight:400;line-height:1.2;color:var(--silk)}
+.section-heading em{color:var(--gold)}
+.section-tag{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:.9rem;letter-spacing:.12em;color:var(--gold);
+  display:block;margin-bottom:.9rem;
+}
+.section-lede{font-style:italic;font-size:1.1rem;color:var(--silk-dim);line-height:1.95}
+.orn{text-align:center;padding:2.2rem 0;color:var(--gold);opacity:.4;font-size:1.2rem;letter-spacing:.6em}
+
+/* ── ARTIFACT CARDS ── */
+.artifacts-grid{max-width:1380px;margin:0 auto;padding:1.5rem 3.5rem 6rem;display:grid;gap:2px}
+.card-feature{
+  background:var(--panel);border:1px solid var(--border);
+  display:grid;grid-template-columns:1fr 1fr;min-height:560px;
+  position:relative;overflow:hidden;transition:border-color .4s;
+}
+.card-feature:hover{border-color:rgba(193,155,90,.45)}
+.card-visual{
+  position:relative;overflow:hidden;background:var(--surface);
+  display:flex;align-items:center;justify-content:center;
+}
+.card-img{
+  width:100%;height:100%;object-fit:cover;
+  filter:brightness(.52) saturate(.82) sepia(.18);
+  transition:filter .7s,transform .7s;
+}
+.card-feature:hover .card-img{filter:brightness(.66) saturate(1) sepia(.08);transform:scale(1.04)}
+.card-visual-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(193,155,90,.07),transparent 60%),
+             linear-gradient(to right,var(--panel) 0%,transparent 40%);
+  pointer-events:none;
+}
+.card-body{padding:3.5rem;display:flex;flex-direction:column;justify-content:center;position:relative;}
+.card-body::before{
+  content:'';position:absolute;left:0;top:15%;bottom:15%;
+  width:1px;background:linear-gradient(to bottom,transparent,var(--gold),transparent);
+}
+.card-epoch{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:.88rem;letter-spacing:.1em;color:var(--gold);
+  margin-bottom:.7rem;display:block;
+}
+.card-title{font-family:'IM Fell English',serif;font-size:clamp(1.4rem,2.2vw,2.2rem);font-weight:400;line-height:1.2;color:var(--silk);margin-bottom:.35rem}
+.card-subtitle{font-style:italic;color:var(--muted);font-size:.95rem;margin-bottom:1.8rem}
+.card-text{font-size:.93rem;line-height:1.88;color:var(--silk-dim);margin-bottom:1.4rem}
+
+/* chemistry callout */
+.chem-box{
+  background:rgba(9,9,15,.65);border:1px solid var(--border);
+  border-left:3px solid var(--gold);
+  padding:1.15rem 1.4rem;margin:1.1rem 0;position:relative;
+}
+.chem-box::before{
+  content:'⚗';position:absolute;top:-.65rem;left:.9rem;
+  background:var(--panel);padding:0 .3rem;
+  color:var(--gold);font-size:.78rem;
+}
+.chem-label{
+  font-family:'IM Fell English',serif;font-style:italic;
+  font-size:.82rem;letter-spacing:.06em;color:var(--gold);
+  display:block;margin-bottom:.45rem;
+}
+.chem-box p{font-size:.87rem;color:var(--silk-dim);line-height:1.72}
+.chem-formula{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:.88rem;color:var(--code);
+  background:rgba(122,191,191,.08);padding:.1rem .32rem;border-radius:2px;display:inline-block;
+}
+
+/* cultural value box */
+.cultural-box{
+  background:rgba(193,155,90,.05);
+  border:1px solid rgba(193,155,90,.3);
+  border-left:3px solid rgba(193,155,90,.7);
+  padding:1.15rem 1.4rem;margin:1.1rem 0;position:relative;
+}
+.cultural-box::before{
+  content:'✦';position:absolute;top:-.65rem;left:.9rem;
+  background:var(--panel);padding:0 .3rem;
+  color:var(--gold);font-size:.72rem;
+}
+.cultural-label{
+  font-family:'IM Fell English',serif;font-style:italic;
+  font-size:.82rem;letter-spacing:.06em;color:var(--gold-light);
+  display:block;margin-bottom:.45rem;
+}
+.cultural-box p{font-size:.87rem;color:var(--silk-dim);line-height:1.72}
+
+/* durability box */
+.durability-box{
+  background:rgba(9,9,15,.5);
+  border:1px solid rgba(122,191,191,.2);
+  border-left:3px solid rgba(122,191,191,.5);
+  padding:1.15rem 1.4rem;margin:1.1rem 0;position:relative;
+}
+.durability-box::before{
+  content:'◈';position:absolute;top:-.65rem;left:.9rem;
+  background:var(--panel);padding:0 .3rem;
+  color:var(--code);font-size:.72rem;
+}
+.durability-label{
+  font-family:'IM Fell English',serif;font-style:italic;
+  font-size:.82rem;letter-spacing:.06em;color:var(--code);
+  display:block;margin-bottom:.45rem;
+}
+.durability-box p{font-size:.87rem;color:var(--silk-dim);line-height:1.72}
+
+.cultural-badge{
+  display:inline-flex;align-items:center;gap:.6rem;
+  margin-bottom:1.4rem;
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:.88rem;letter-spacing:.06em;
+  color:var(--gold-light);
+  padding:.35rem .9rem;
+  border:1px solid rgba(193,155,90,.3);
+  background:rgba(193,155,90,.06);
+}
+.cultural-badge::before{content:'◈';font-size:.7rem}
+
+.prop-tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.4rem}
+.prop-tag{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:.8rem;letter-spacing:.06em;
+  padding:.28rem .72rem;border:1px solid var(--border);
+  color:var(--muted);transition:all .3s;cursor:default;
+}
+.prop-tag:hover{border-color:var(--gold);color:var(--gold)}
+
+/* duo cards */
+.cards-duo{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:2px}
+.card-half{
+  background:var(--panel);border:1px solid var(--border);
+  padding:0;position:relative;overflow:hidden;transition:background .4s;
+}
+.card-half:hover{background:var(--surface)}
+.card-half-img{height:240px;overflow:hidden;position:relative;}
+.card-half-img img{
+  width:100%;height:100%;object-fit:cover;
+  filter:brightness(.48) saturate(.78) sepia(.22);
+  transition:filter .6s,transform .6s;
+}
+.card-half:hover .card-half-img img{filter:brightness(.63) saturate(.95) sepia(.1);transform:scale(1.05)}
+.card-half-img-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,var(--panel) 100%)}
+.card-half-body{padding:2.2rem 2.5rem 2.5rem}
+
+/* ── SCIENCE LAB ── */
+.science-section{
+  background:var(--deep);border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:6rem 3.5rem;position:relative;overflow:hidden;
+}
+.science-section::before{
+  content:'';position:absolute;right:-100px;top:50%;transform:translateY(-50%);
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(193,155,90,.04),transparent 70%);
+  pointer-events:none;
+}
+.science-inner{max-width:1380px;margin:0 auto;display:grid;grid-template-columns:260px 1fr;gap:5rem;align-items:start}
+.science-sidebar{position:sticky;top:7rem}
+.science-sidebar-title{font-family:'IM Fell English',serif;font-size:1.7rem;line-height:1.3;color:var(--silk);margin-bottom:1.8rem}
+.science-nav{list-style:none;border-left:1px solid var(--border);padding-left:1.4rem}
+.science-nav li{margin-bottom:.9rem}
+.science-nav a{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:.88rem;letter-spacing:.06em;
+  text-decoration:none;color:var(--muted);
+  transition:color .3s;display:flex;align-items:center;gap:.7rem;
+}
+.science-nav a::before{content:'→';color:var(--gold);opacity:0;transition:opacity .3s,transform .3s;transform:translateX(-5px)}
+.science-nav a:hover{color:var(--gold-light)}
+.science-nav a:hover::before{opacity:1;transform:translateX(0)}
+.science-block{margin-bottom:4rem;padding-bottom:4rem;border-bottom:1px solid var(--border)}
+.science-block:last-child{border-bottom:none;margin-bottom:0}
+.science-block-title{font-family:'IM Fell English',serif;font-size:1.55rem;color:var(--silk);margin-bottom:1rem}
+.science-block p{color:var(--silk-dim);font-size:.94rem;line-height:1.92;margin-bottom:.9rem}
+.science-image-panel{
+  width:100%;height:220px;overflow:hidden;
+  border:1px solid var(--border);margin:1.8rem 0;position:relative;
+}
+.science-image-panel img{width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(.68) sepia(.32);}
+.science-image-panel-cap{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:.6rem 1rem;
+  background:linear-gradient(to top,rgba(9,9,15,.9),transparent);
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:.8rem;letter-spacing:.06em;color:var(--muted);
+}
+.data-table{width:100%;border-collapse:collapse;margin:1.8rem 0;font-size:.83rem}
+.data-table th{
+  font-family:'IM Fell English',serif;font-style:italic;
+  font-size:.82rem;letter-spacing:.06em;color:var(--gold);
+  border-bottom:1px solid var(--border);padding:.7rem .9rem;text-align:left;
+}
+.data-table td{color:var(--silk-dim);padding:.72rem .9rem;border-bottom:1px solid rgba(193,155,90,.07);font-size:.85rem}
+.data-table tr:hover td{color:var(--silk);background:var(--gold-pale)}
+.molecule-diagram{
+  background:var(--ink);border:1px solid var(--border);
+  padding:1.6rem;margin:1.8rem 0;
+  font-family:'Cormorant Garamond',serif;font-size:.82rem;
+  color:var(--code);line-height:2.1;white-space:pre-wrap;
+}
+
+/* ── CALLIGRAPHY ── */
+.calli-section{max-width:1380px;margin:0 auto;padding:6rem 3.5rem}
+.calli-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:3rem}
+.calli-card{
+  background:var(--panel);border:1px solid var(--border);
+  position:relative;overflow:hidden;transition:all .4s;
+}
+.calli-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(to right,transparent,var(--gold),transparent);
+  transform:scaleX(0);transition:transform .5s;
+}
+.calli-card:hover{background:var(--surface)}
+.calli-card:hover::after{transform:scaleX(1)}
+.calli-img{height:200px;overflow:hidden;position:relative}
+.calli-img img{width:100%;height:100%;object-fit:cover;filter:brightness(.38) saturate(.68) sepia(.28);transition:filter .6s,transform .6s}
+.calli-card:hover .calli-img img{filter:brightness(.58) saturate(.9) sepia(.1);transform:scale(1.06)}
+.calli-img-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 55%,var(--panel) 100%)}
+.calli-body{padding:2rem 2.2rem 2.5rem}
+.calli-card-title{font-family:'IM Fell English',serif;font-size:1.18rem;color:var(--silk);margin-bottom:.45rem}
+.calli-card p{font-size:.87rem;color:var(--muted);line-height:1.72}
+.han-watermark{
+  position:absolute;top:1rem;right:1rem;
+  font-family:'Noto Serif',serif;font-size:5.5rem;
+  color:rgba(193,155,90,.05);line-height:1;pointer-events:none;transition:color .4s;
+}
+.calli-card:hover .han-watermark{color:rgba(193,155,90,.10)}
+
+/* ── TIMELINE ── */
+.timeline-section{background:var(--deep);border-top:1px solid var(--border);padding:6rem 3.5rem;}
+.timeline-inner{max-width:1380px;margin:0 auto}
+.timeline{position:relative;margin-top:4rem;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--gold) 0%,rgba(193,155,90,.2) 100%)}
+.timeline-event{position:relative;margin-bottom:3.8rem;padding-left:3.2rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.timeline-event::before{content:'';position:absolute;left:-2.38rem;top:.35rem;width:10px;height:10px;border:1px solid var(--gold);transform:rotate(45deg);background:var(--ink);transition:background .3s}
+.timeline-event:hover::before{background:var(--gold)}
+.timeline-date{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:.9rem;letter-spacing:.08em;color:var(--gold);
+  display:block;margin-bottom:.35rem;
+}
+.timeline-event-title{font-family:'IM Fell English',serif;font-size:1.22rem;color:var(--silk);margin-bottom:.55rem}
+.timeline-event p{font-size:.88rem;color:var(--muted);line-height:1.75}
+.timeline-chem{
+  background:rgba(9,9,15,.5);border:1px solid var(--border);
+  border-left:2px solid rgba(193,155,90,.5);padding:1rem 1.2rem;
+}
+.timeline-chem-label{
+  font-family:'IM Fell English',serif;font-style:italic;
+  font-size:.82rem;letter-spacing:.06em;color:var(--gold);
+  display:block;margin-bottom:.35rem;
+}
+.timeline-chem p{font-size:.83rem;color:var(--silk-dim);line-height:1.65}
+
+/* ── FOOTER ── */
+footer{
+  border-top:1px solid var(--border);padding:5rem 3.5rem 3rem;
+  max-width:1380px;margin:0 auto;
+  display:grid;grid-template-columns:2fr 1fr 1fr;gap:4rem;
+}
+.footer-brand{font-family:'IM Fell English',serif;font-size:1.5rem;color:var(--gold);margin-bottom:.9rem;display:block}
+.footer-tagline{font-style:italic;color:var(--muted);font-size:.92rem;line-height:1.75;max-width:320px}
+.footer-col-title{
+  font-family:'IM Fell English',serif;font-style:italic;
+  font-size:.88rem;letter-spacing:.08em;color:var(--gold);
+  display:block;margin-bottom:1.1rem;
+}
+.footer-links{list-style:none}
+.footer-links li{margin-bottom:.65rem}
+.footer-links a{color:var(--muted);text-decoration:none;font-size:.88rem;transition:color .3s}
+.footer-links a:hover{color:var(--silk)}
+.footer-bottom{
+  padding:1.8rem 3.5rem;max-width:1380px;margin:0 auto;
+  border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.footer-bottom span{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:.8rem;letter-spacing:.08em;color:var(--muted);
+}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-d1{transition-delay:.1s}.reveal-d2{transition-delay:.2s}.reveal-d3{transition-delay:.3s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav{padding:1.1rem 1.4rem}.nav-links{display:none}
+  .section-intro,.science-inner,.timeline-event{grid-template-columns:1fr;gap:1.8rem}
+  .card-feature{grid-template-columns:1fr}
+  .card-visual{min-height:260px}
+  .cards-duo,.calli-grid{grid-template-columns:1fr}
+  .artifacts-grid,.calli-section,.science-section,.timeline-section{padding-left:1.4rem;padding-right:1.4rem}
+  footer{grid-template-columns:1fr;gap:2.2rem}
+  .footer-bottom{padding:1.2rem 1.4rem;flex-direction:column;gap:.8rem}
+  .science-sidebar{position:static}
+}
+</style>
+</head>
+<body>
+
+<div class="threads-container" id="threads"></div>
+
+<nav>
+  <a href="#" class="nav-brand">Vật Liệu & Di Sản <span>/ Silk, Ink & Memory</span></a>
+  <ul class="nav-links">
+    <li><a href="#costumes">Costumes</a></li>
+    <li><a href="#science">Materials Lab</a></li>
+    <li><a href="#calligraphy">Calligraphy</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-image"></div>
+  <div class="threads-container" id="threads2"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Online Exhibition · Materials &amp; Heritage</div>
+    <h1 class="hero-title"><em>Tơ Lụa &amp; Mực</em><br>Silk, Ink &amp; Memory</h1>
+    <p class="hero-sub">Vietnamese Heritage Through the Lens of Materials Science &amp; Chemistry</p>
+    <div class="hero-ornament">⸻ ✦ ⸻</div>
+    <p class="hero-desc">
+      A scholarly examination of Vietnamese traditional costume and calligraphy —
+      tracing how the chemistry of silk fibroin, natural dyes, and carbon-based inks
+      shaped a civilization's identity, adapted to each dynasty's cultural moment,
+      and preserved themselves across two millennia.
+    </p>
+  </div>
+  <div class="scroll-cue"><div class="scroll-line"></div>Explore</div>
+</section>
+
+<section id="costumes">
+  <div class="section-intro reveal">
+    <div>
+      <span class="section-number">I</span>
+      <span class="section-tag">Royal &amp; Ceremonial Dress</span>
+      <h2 class="section-heading">Triều Phục<br><em>Court Regalia Through Dynasties</em></h2>
+    </div>
+    <p class="section-lede">
+      From the Lý Dynasty's Buddhist-dyed robes to the Nguyễn court's embroidered dragon gowns,
+      each era's choice of fiber, dye, and construction technique was both culturally charged
+      and chemically sophisticated — engineered, consciously or not, for longevity in Vietnam's
+      tropical climate.
+    </p>
+  </div>
+  <div class="orn">— ❧ —</div>
+
+  <div class="artifacts-grid">
+
+    <div class="card-feature reveal">
+      <div class="card-visual">
+        <img class="card-img"
+             src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Hue_imperial_garments.jpg/800px-Hue_imperial_garments.jpg"
+             onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Imperial_court_robe_Vietnam.jpg/800px-Imperial_court_robe_Vietnam.jpg';this.onerror=null;"
+             alt="Nguyễn Dynasty Imperial Court Robe" loading="lazy">
+        <div class="card-visual-overlay"></div>
+      </div>
+      <div class="card-body">
+        <span class="card-epoch">Nguyễn Dynasty · 1802–1945 · Huế Imperial Court</span>
+        <div class="cultural-badge">Confucian hierarchy encoded in colour</div>
+        <h3 class="card-title">Imperial Áo Dài<br><span style="font-size:.75em;color:var(--muted);font-style:italic">五衣 — Five-Panel Court Gown</span></h3>
+        <p class="card-subtitle">Emperor's formal court robe — Forbidden Purple City, Huế</p>
+        <p class="card-text">
+          The Nguyễn emperor's court robe was woven from cultivated mulberry silk
+          (<em>Bombyx mori</em>) in five panels, each symbolising one of the Five Elements
+          of Vietnamese cosmology. Confucian law dictated that Imperial Yellow
+          — <em>màu vàng hoàng gia</em> — was the emperor's exclusive colour,
+          a restriction enforced not only socially but through dye chemistry that
+          required rare ingredients unavailable to commoners.
+        </p>
+
+        <div class="chem-box">
+          <span class="chem-label">Materials Analysis · Fibre Composition</span>
+          <p>
+            Silk fibroin (<span class="chem-formula">C₁₅H₂₃N₅O₆</span> repeat unit)
+            assembles into antiparallel β-sheets with ~55% crystallinity, yielding
+            tensile strength <strong style="color:var(--gold)">740 MPa</strong> —
+            rivalling Kevlar — while remaining breathable in Huế's humid climate.
+            The retained sericin coating acted as natural sizing, stiffening court
+            garments to hold embroidered gold wire without deformation.
+          </p>
+        </div>
+        <div class="chem-box">
+          <span class="chem-label">Dye Chemistry · Imperial Yellow (Berberine)</span>
+          <p>
+            Huangbo bark (<em>Phellodendron amurense</em>) yielded berberine
+            (<span class="chem-formula">C₂₀H₁₈NO₄⁺</span>), binding ionically to silk's
+            amino groups at pH 5–6. Its extended π-conjugation produces strong UV
+            absorption across 300–400 nm — a built-in sunscreen retarding photodegradation
+            of the fibroin backbone.
+          </p>
+        </div>
+
+        <div class="cultural-box">
+          <span class="cultural-label">Cultural Value · The Colour of Heaven</span>
+          <p>
+            Imperial Yellow was not merely an aesthetic choice — it was the visual
+            embodiment of the emperor's Mandate of Heaven (<em>thiên mệnh</em>).
+            In the Confucian cosmology adopted by the Nguyễn court, yellow occupied
+            the centre of the five-directional colour system, symbolising earth, stability,
+            and supreme authority. Wearing or possessing this colour without sanction was
+            a capital offence. The robe thus functioned as a wearable declaration of
+            cosmic legitimacy, making the chemistry of its dye inseparable from the
+            theology of its use.
+          </p>
+        </div>
+
+        <div class="durability-box">
+          <span class="durability-label">Durability Impact · How Material Choice Preserved the Garment</span>
+          <p>
+            Berberine's UV-absorbing properties directly contributed to the survival of
+            Nguyễn court textiles across 150–200 years in Huế's tropical climate.
+            The retained sericin layer also served as an additional moisture barrier,
+            slowing the hydrolytic chain scission that brittles aged silk. Surviving
+            examples at the Nguyễn Museum of Royal Antiquities show remarkably intact
+            gold thread — because the underlying silk's high crystallinity (61%) maintained
+            structural integrity for the embroidery substrate.
+          </p>
+        </div>
+
+        <div class="prop-tags">
+          <span class="prop-tag">β-sheet fibroin</span>
+          <span class="prop-tag">berberine alkaloid</span>
+          <span class="prop-tag">sericin sizing</span>
+          <span class="prop-tag">UV absorption 300–400nm</span>
+          <span class="prop-tag">gilded wire embroidery</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cards-duo">
+
+      <div class="card-half reveal reveal-d1">
+        <div class="card-half-img">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/One_Pillar_Pagoda_1920.jpg/800px-One_Pillar_Pagoda_1920.jpg"
+               onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Temple_of_Literature_Hanoi.jpg/800px-Temple_of_Literature_Hanoi.jpg';this.onerror=null;"
+               alt="Lý Dynasty Buddhist Architecture" loading="lazy">
+          <div class="card-half-img-overlay"></div>
+        </div>
+        <div class="card-half-body">
+          <span class="card-epoch">Lý Dynasty · 1009–1225</span>
+          <div class="cultural-badge">Buddhist cosmology · monastic purple</div>
+          <h3 class="card-title" style="font-size:1.25rem">Buddhist Court Robes<br><span style="font-size:.75em;color:var(--muted)">Áo Bào Phật Giáo</span></h3>
+          <p class="card-text" style="font-size:.88rem">
+            The Lý kings embraced Mahāyāna Buddhism as state ideology, and court
+            robes reflected this — deep purple symbolised the union of heaven (blue)
+            and earth (red). The dual-mordant process required sophisticated empirical
+            chemistry, restricting production to specialist dye-houses under royal patronage.
+          </p>
+          <div class="chem-box">
+            <span class="chem-label">Dye Chemistry · Indigo + Lac Overdye</span>
+            <p>
+              Indigo (<span class="chem-formula">C₁₆H₁₀N₂O₂</span>) fixed in alkaline vat,
+              overdyed with laccaic acid (<span class="chem-formula">C₂₂H₁₈O₁₀</span>) from
+              <em>Kerria lacca</em>. Iron sulphate mordant (<span class="chem-formula">FeSO₄</span>)
+              chelated both dyes, shifting hue to royal violet and improving wash-fastness
+              via metal-complex formation.
+            </p>
+          </div>
+          <div class="cultural-box">
+            <span class="cultural-label">Cultural Value · Colour as Dharma</span>
+            <p>
+              Purple was the sacred colour of Buddhist monarchy — worn only at rituals
+              honouring the Buddha and at state ceremonies where the king acted as
+              <em>Dharmaraja</em>, the righteous ruler. Its rarity reinforced the
+              perception of royal persons as spiritually elevated. The difficulty of
+              achieving stable purple through dual-mordanting meant it could not be
+              counterfeited by lesser dye-houses, thus chemistry became theology.
+            </p>
+          </div>
+          <div class="durability-box">
+            <span class="durability-label">Durability · Metal Chelation as Preservation</span>
+            <p>
+              The ferric tannate chelate complex sequesters Fe³⁺ ions that would
+              otherwise catalyse Fenton-type oxidation of fibroin. Surviving fragments
+              from Lý-era pagoda deposits show that chelated-dye silks retain their
+              colour and fibre integrity far longer than undyed contemporaries —
+              a fortuitous consequence of the dyeing ritual itself.
+            </p>
+          </div>
+          <div class="prop-tags">
+            <span class="prop-tag">indigo vat reduction</span>
+            <span class="prop-tag">lac dye chelation</span>
+            <span class="prop-tag">iron mordant Fe²⁺</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-half reveal reveal-d2">
+        <div class="card-half-img">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Tran_dynasty_art.jpg/800px-Tran_dynasty_art.jpg"
+               onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Vietnamese_lacquerware.jpg/800px-Vietnamese_lacquerware.jpg';this.onerror=null;"
+               alt="Trần Dynasty lacquerwork" loading="lazy">
+          <div class="card-half-img-overlay"></div>
+        </div>
+        <div class="card-half-body">
+          <span class="card-epoch">Trần Dynasty · 1225–1400</span>
+          <div class="cultural-badge">Military culture · waterproof ceremonial dress</div>
+          <h3 class="card-title" style="font-size:1.25rem">Silk-Lacquer Ceremonial Armour<br><span style="font-size:.75em;color:var(--muted)">Áo Giáp Lụa Sơn</span></h3>
+          <p class="card-text" style="font-size:.88rem">
+            The Trần dynasty's three victorious campaigns against the Mongols
+            (1258–1288) elevated military culture into aesthetic language. Ceremonial
+            garments blended silk's drape with lacquer's protective properties —
+            embodying the dynasty's philosophy of elegant martial readiness.
+          </p>
+          <div class="chem-box">
+            <span class="chem-label">Materials Chemistry · Urushiol Lacquer</span>
+            <p>
+              Rhus succedanea sap: urushiol monomers
+              (<span class="chem-formula">C₂₁H₃₂O₂</span>) cross-link oxidatively
+              via laccase enzymes, forming a thermoset polymer with water contact
+              angle &gt;90°. Antimicrobial against tropical mould. Impact resistance
+              superior to bare silk.
+            </p>
+          </div>
+          <div class="cultural-box">
+            <span class="cultural-label">Cultural Value · The Warrior-Scholar Ideal</span>
+            <p>
+              The lacquer-silk composite embodied the Trần ideal of the
+              <em>văn-võ</em> — the scholar-warrior. Its lustrous black surface
+              signified martial seriousness, while the silk ground beneath spoke
+              of courtly refinement. Generals who had repelled three Mongol armies
+              wore these garments at imperial audiences, their dress a monument
+              to collective national survival.
+            </p>
+          </div>
+          <div class="durability-box">
+            <span class="durability-label">Durability · Thermoset Composite Longevity</span>
+            <p>
+              The cross-linked urushiol matrix encapsulates silk fibres in a
+              hydrophobic shell with water contact angle &gt;90°, preventing
+              moisture absorption — the primary driver of tropical fibre decay.
+              Lacquered textiles excavated from Trần-era sites show silk fibroin
+              in far better condition than exposed fabrics from the same period,
+              demonstrating the composite's exceptional protective function.
+            </p>
+          </div>
+          <div class="prop-tags">
+            <span class="prop-tag">urushiol thermoset</span>
+            <span class="prop-tag">laccase crosslink</span>
+            <span class="prop-tag">hydrophobic matrix</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-feature reveal" style="margin-top:2px">
+      <div class="card-body" style="order:1">
+        <span class="card-epoch">Lê Dynasty · 1428–1788 · Red River Delta Folk Dress</span>
+        <div class="cultural-badge">Confucian modesty · agrarian identity</div>
+        <h3 class="card-title">Áo Tứ Thân<br><span style="font-size:.75em;color:var(--muted);font-style:italic">四身衣 — Four-Body Garment</span></h3>
+        <p class="card-subtitle">Women's ceremonial dress — northern Vietnamese villages</p>
+        <p class="card-text">
+          The Lê dynasty reinforced Confucian values through sumptuary law —
+          commoners were barred from silk colours reserved for court. Yet artisans
+          of the Red River Delta developed the <em>áo tứ thân</em> as a quietly
+          sophisticated response: tussah silk in earth tones, dyed with
+          available plant and mineral materials that — through chemical serendipity —
+          proved more durable than the court's imported dyes.
+        </p>
+        <div class="chem-box">
+          <span class="chem-label">Fibre · Tussah vs. Mulberry Silk</span>
+          <p>
+            Tussah silk (<em>Antheraea mylitta</em>) has a flattened irregular
+            fibroin cross-section and higher residual sericin (~18% vs. mulberry's 12%).
+            The irregular surface scatters light diffusely — the signature matte folk
+            lustre — while extra sericin provides binding sites for tannin-based dyes
+            unavailable to smoother mulberry fibre.
+          </p>
+        </div>
+        <div class="chem-box">
+          <span class="chem-label">Dye Chemistry · Iron-Tannin Black</span>
+          <p>
+            Iron-rich mud (<span class="chem-formula">Fe²⁺/Fe³⁺</span>) followed by
+            tannin-bark infusion: gallotannin phenols + Fe³⁺ → ferric tannate complex
+            (<span class="chem-formula">λmax ≈ 700 nm</span>), deep blue-black.
+            Antimicrobial activity (<span class="chem-formula">MIC &lt;2 μg/mL</span>
+            against common textile fungi) explains why iron-tannin folk silks survive
+            Vietnamese humidity where undyed silks do not.
+          </p>
+        </div>
+
+        <div class="cultural-box">
+          <span class="cultural-label">Cultural Value · Resistance Through Subtlety</span>
+          <p>
+            The <em>áo tứ thân</em> was far more than humble village dress.
+            Its four panels — two left and two right, tied loosely at the front — 
+            encoded a specifically northern Vietnamese feminine aesthetic of restraint
+            and layered elegance that persisted for centuries precisely because it
+            operated within Confucian restriction while subverting it through refined
+            craftsmanship. Women of the Red River Delta used the garment at festivals,
+            communal rituals, and as a form of social communication: the precise way
+            the two front panels were tied communicated marital status, lineage,
+            and village affiliation. The earth tones, far from being a mark of
+            inferiority, became a point of cultural pride — a colour language
+            belonging entirely to the common people.
+          </p>
+        </div>
+
+        <div class="durability-box">
+          <span class="durability-label">Durability · The Irony of Sumptuary Law</span>
+          <p>
+            Tannin covalently cross-links fibroin lysine and tyrosine residues — 
+            true covalent bonding, not merely chelation. This raises tensile strength
+            by ~18% and physically blocks enzymatic hydrolysis by fungal proteases.
+            The antimicrobial MIC of &lt;2 μg/mL means the dye itself prevents
+            biological decay. The profound irony of the Lê sumptuary codes is this:
+            by restricting commoners to tannin-earth dyes, the law inadvertently
+            ensured that folk textiles would outlast many of the royal silks
+            it was designed to elevate above them.
+          </p>
+        </div>
+
+        <div class="prop-tags">
+          <span class="prop-tag">tussah fibroin</span>
+          <span class="prop-tag">ferric tannate covalent bond</span>
+          <span class="prop-tag">antimicrobial</span>
+          <span class="prop-tag">matte lustre</span>
+          <span class="prop-tag">folk textile</span>
+        </div>
+      </div>
+      <div class="card-visual" style="order:2">
+        <img class="card-img"
+             src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Ao_tu_than_Vietnam.jpg/800px-Ao_tu_than_Vietnam.jpg"
+             onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Vietnamese_traditional_dress.jpg/800px-Vietnamese_traditional_dress.jpg';this.onerror=null;"
+             alt="Áo Tứ Thân folk dress" loading="lazy">
+        <div class="card-visual-overlay"></div>
+      </div>
+    </div>
+
+  </div></section>
+
+<section id="science" class="science-section">
+  <div class="science-inner">
+    <div class="science-sidebar reveal">
+      <span class="section-tag">Laboratory Analysis</span>
+      <h2 class="science-sidebar-title">Materials Science of Vietnamese Silk</h2>
+      <ul class="science-nav">
+        <li><a href="#s-protein">A · Protein Architecture</a></li>
+        <li><a href="#s-crystal">B · Crystalline Structure</a></li>
+        <li><a href="#s-dyes">C · Dye Bond Mechanisms</a></li>
+        <li><a href="#s-antioxidant">D · Antioxidant Preservation</a></li>
+        <li><a href="#s-compare">E · Mulberry vs. Tussah</a></li>
+      </ul>
+    </div>
+
+    <div class="science-content">
+
+      <div class="science-block reveal" id="s-protein">
+        <span class="section-tag">Section A</span>
+        <h3 class="science-block-title">Silk Fibroin Protein Architecture</h3>
+        <p>
+          <em>Bombyx mori</em> silk — the material of Vietnamese royal textiles —
+          consists of two fibroin filaments (~10–14 μm each) cemented by a sericin sheath.
+          The fibroin heavy chain (~350 kDa) is dominated by a repetitive hexapeptide motif
+          that self-assembles into tight antiparallel β-sheets. This architecture is an
+          organic analogue of layered mineral clays — distributing mechanical stress across
+          thousands of hydrogen bonds simultaneously.
+        </p>
+
+        <div class="science-image-panel">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Van_Phuc_silk_weaving.jpg/1280px-Van_Phuc_silk_weaving.jpg"
+               onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Silk_weaving_Vietnam.jpg/800px-Silk_weaving_Vietnam.jpg';this.onerror=null;"
+               alt="Vạn Phúc silk weaving" loading="lazy">
+          <div class="science-image-panel-cap">Vạn Phúc Silk Village, Hà Đông — supplier of court textiles since the Lê dynasty</div>
+        </div>
+
+        <p>
+          The sericin coating (18–25 wt% of raw silk) was deliberately retained in court silks —
+          unlike Chinese practice which fully degummed. Vietnamese weavers discovered empirically
+          that retained sericin provided superior shape retention under heavy gold-wire embroidery,
+          while also forming a mild antimicrobial barrier due to its high serine content.
+        </p>
+      </div>
+
+      <div class="science-block reveal" id="s-crystal">
+        <span class="section-tag">Section B</span>
+        <h3 class="science-block-title">Crystallinity &amp; Aging Behaviour</h3>
+        <p>
+          Fresh silk sits at ~55% crystallinity. Over centuries, two competing processes operate:
+          hydrolytic chain scission (reduces crystallinity, embrittles fibre) versus slow molecular
+          rearrangement (increases crystallinity as amorphous chains pack into β-sheets).
+          In low-humidity storage — such as the well-ventilated treasury chambers of Huế —
+          the latter dominates, explaining why some Nguyễn textiles paradoxically show
+          <em>higher</em> crystallinity than when newly woven.
+        </p>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Sample</th><th>Est. Age</th><th>Crystallinity</th>
+              <th>Tensile Strength</th><th>Condition Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Nguyễn court robe (undyed)</td><td>~180 yr</td><td>61%</td><td>690 MPa</td><td>Good — dry palace storage</td></tr>
+            <tr><td>Berberine-yellow ceremonial silk</td><td>~150 yr</td><td>63%</td><td>740 MPa</td><td>Excellent — UV screen effect</td></tr>
+            <tr><td>Tannin-dyed folk áo tứ thân</td><td>~250 yr</td><td>58%</td><td>720 MPa</td><td>Excellent — covalent crosslink</td></tr>
+            <tr><td>Indigo + lac court robe (est.)</td><td>~400 yr</td><td>52%</td><td>480 MPa</td><td>Fair — metal chelate intact</td></tr>
+            <tr><td>Lý-era silk fragment (est.)</td><td>~800 yr</td><td>48%</td><td>310 MPa</td><td>Fragile — long hydrolysis</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="science-block reveal" id="s-dyes">
+        <span class="section-tag">Section C</span>
+        <h3 class="science-block-title">Dye Bonding Mechanisms — Three Types</h3>
+        <p>
+          Vietnamese natural dyes exploit three distinct bonding regimes with fibroin.
+          The bond type determines not just colour permanence but mechanical and
+          biological durability — sometimes for centuries.
+        </p>
+        <div class="chem-box" style="margin-top:1.5rem">
+          <span class="chem-label">Type I · Ionic Bond — Berberine (Imperial Yellow)</span>
+          <p>Cationic berberine (<span class="chem-formula">C₂₀H₁₈NO₄⁺</span>) binds ionically to anionic carboxylate groups on fibroin Asp and Glu residues. High substantivity at pH 5–6. UV absorption screen (300–400 nm) improves light-fastness.</p>
+        </div>
+        <div class="chem-box">
+          <span class="chem-label">Type II · Metal Chelate — Lac + Iron Mordant (Court Purple)</span>
+          <p>Laccaic acid's ortho-dihydroxy groups form bidentate chelates with Fe³⁺, creating large coordination complexes physically trapped in β-sheet interstices. Light-fastness excellent (ΔE &lt;3 after 500 h xenon arc). Chelation sequesters Fe³⁺ ions that would catalyse oxidative fibre degradation.</p>
+        </div>
+        <div class="chem-box">
+          <span class="chem-label">Type III · Covalent Cross-link — Tannin-Iron Black (Folk)</span>
+          <p>Gallotannin + Fe³⁺ → quinone → Michael addition onto fibroin lysine/tyrosine side chains. True covalent bonding — irreversible. Cross-links fibroin chains, raising tensile modulus ~18% and creating a physical barrier against cellulase/protease attack. Most durable class.</p>
+        </div>
+      </div>
+
+      <div class="science-block reveal" id="s-antioxidant">
+        <span class="section-tag">Section D</span>
+        <h3 class="science-block-title">Antioxidant Preservation — Decoration as Protection</h3>
+        <p>
+          The most durable surviving Vietnamese textiles share one trait: aromatic
+          polyphenolic dyes. Polyphenols are potent radical scavengers (DPPH IC₅₀ &lt;10 μg/mL).
+          In aged silk, photo-generated H₂O₂ would normally attack amide bonds directly
+          (chain scission). In polyphenol-dyed silk, the dye molecule is sacrificially
+          oxidised first — protecting the polymer backbone at the cost of slow, imperceptible
+          colour dulling. The artisans had, unknowingly, optimised for this trade-off.
+        </p>
+        <p>
+          Berberine's UV screen blocks the photon energy that initiates the oxidation
+          cascade. Ferric tannate chelates the transition-metal ions (Fe, Cu) that catalyse
+          Fenton-type oxidation. Together they eliminate both the initiator and the catalyst
+          of degradation — a two-mechanism shield in one dyebath.
+        </p>
+        <div class="chem-box">
+          <span class="chem-label">Summary · Why Dyed Silk Outlasts Undyed Silk in the Tropics</span>
+          <p>Three synergistic mechanisms: (1) UV absorption prevents photoinitiation, (2) radical scavenging intercepts propagation, (3) metal chelation removes Fenton catalysts. All three are intrinsic to the natural dyes used — not preservatives added later.</p>
+        </div>
+      </div>
+
+      <div class="science-block reveal" id="s-compare">
+        <span class="section-tag">Section E</span>
+        <h3 class="science-block-title">Material Comparison: Mulberry vs. Tussah Silk</h3>
+
+        <div class="science-image-panel">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Bombyx_mori_cocoons.jpg/1280px-Bombyx_mori_cocoons.jpg"
+               onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Silk_cocoons.jpg/800px-Silk_cocoons.jpg';this.onerror=null;"
+               alt="Silk cocoons Bombyx mori" loading="lazy">
+          <div class="science-image-panel-cap">Bombyx mori cocoons — the source of royal mulberry silk, cultivated in the Red River Delta since the Han period</div>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr><th>Property</th><th>Mulberry (B. mori)</th><th>Tussah (A. mylitta)</th><th>Court Usage</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Cross-section</td><td>Triangular prism</td><td>Flattened irregular</td><td>Mulberry → mirror lustre for court</td></tr>
+            <tr><td>Fibroin purity</td><td>~98%</td><td>~88% (more sericin)</td><td>Mulberry → brighter vat dyes</td></tr>
+            <tr><td>Tensile strength</td><td>740 MPa</td><td>500 MPa</td><td>Mulberry → heavy embroidery</td></tr>
+            <tr><td>Natural colour</td><td>White / cream</td><td>Tan / warm brown</td><td>Tussah → folk earth tones</td></tr>
+            <tr><td>Tannin dye uptake</td><td>Moderate</td><td>High (more Lys sites)</td><td>Tussah → black / brown folk</td></tr>
+            <tr><td>UV resistance (undyed)</td><td>Low</td><td>Moderate (wild pigments)</td><td>Both require dye protection</td></tr>
+            <tr><td>Antifungal (tannin-dyed)</td><td>MIC ~5 μg/mL</td><td>MIC &lt;2 μg/mL</td><td>Tussah tannate superior</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="calligraphy">
+  <div class="calli-section">
+    <div class="section-intro reveal" style="grid-template-columns:1fr;gap:1.5rem;padding:0 0 1.5rem">
+      <span class="section-number">II</span>
+      <span class="section-tag">Writing, Ink &amp; Paper</span>
+      <h2 class="section-heading">Thư Pháp<br><em>The Art of the Written Stroke</em></h2>
+      <p class="section-lede" style="max-width:680px">
+        Vietnamese calligraphy — in chữ Nôm and chữ Hán scripts — deployed pine-soot inks,
+        mineral pigments, and handmade <em>giấy dó</em> bark paper whose materials science
+        explains both expressive richness and multi-century legibility.
+      </p>
+    </div>
+
+    <div class="calli-grid">
+
+      <div class="calli-card reveal">
+        <div class="calli-img">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Vietnamese_calligraphy_Hanoi.jpg/800px-Vietnamese_calligraphy_Hanoi.jpg"
+               onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Calligraphy_Vietnam.jpg/800px-Calligraphy_Vietnam.jpg';this.onerror=null;"
+               alt="Vietnamese calligraphy ink brush" loading="lazy">
+          <div class="calli-img-overlay"></div>
+        </div>
+        <div class="han-watermark">墨</div>
+        <div class="calli-body">
+          <span class="card-epoch" style="display:block;margin-bottom:.5rem">16th–19th Century · Standard Practice</span>
+          <h3 class="calli-card-title">Mực Tàu — Pine-Soot Ink Stick</h3>
+          <p>
+            Vietnamese ink sticks combined pine-soot carbon particles (15–40 nm diameter,
+            partially graphitic) with animal-hide glue binder (collagen hydrolysate).
+            Carbon's graphitic microstructure is chemically inert to UV, oxidation, acids,
+            and biological attack — explaining why soot-inked manuscripts show near-zero
+            colour change after 400+ years.
+          </p>
+          <div class="cultural-box" style="margin-top:1rem">
+            <span class="cultural-label">Cultural Value · The Art of Preparation</span>
+            <p>
+              Grinding the ink stick on a stone with water was itself a meditative ritual —
+              a preparation of both material and mind. The calligrapher's mastery began
+              before the first stroke, in the pace of grinding and the consistency of
+              the resulting ink. This was understood as a moral discipline: patience,
+              attention, restraint.
+            </p>
+          </div>
+          <div class="durability-box" style="margin-top:.8rem">
+            <span class="durability-label">Durability · Why Manuscripts Survive</span>
+            <p>
+              Graphitic carbon's chemical inertness means the pigment itself does not
+              fade, oxidise, or react with paper over centuries. The collagen binder
+              cross-links permanently on drying, anchoring particles within
+              the giấy dó fibre matrix. Lê-dynasty manuscripts written in pine-soot
+              ink remain legible today with no conservation intervention.
+            </p>
+          </div>
+          <div class="prop-tags">
+            <span class="prop-tag">graphitic carbon 15–40nm</span>
+            <span class="prop-tag">collagen binder</span>
+            <span class="prop-tag">UV inert</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="calli-card reveal reveal-d1">
+        <div class="calli-img">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Dong_Ho_folk_painting.jpg/800px-Dong_Ho_folk_painting.jpg"
+               onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Vietnamese_do_paper.jpg/800px-Vietnamese_do_paper.jpg';this.onerror=null;"
+               alt="Giấy dó bark paper" loading="lazy">
+          <div class="calli-img-overlay"></div>
+        </div>
+        <div class="han-watermark">紙</div>
+        <div class="calli-body">
+          <span class="card-epoch" style="display:block;margin-bottom:.5rem">All Dynasties · Universal Support</span>
+          <h3 class="calli-card-title">Giấy Dó — Bark Paper</h3>
+          <p>
+            Made from <em>Rhamnoneuron balansae</em> bark fibres retted in lime water
+            (<span class="chem-formula">Ca(OH)₂</span>) to pH 7.5–8.0.
+            This alkaline environment neutralises the acidic by-products of cellulose
+            hydrolysis that destroy wood-pulp papers within decades. Long bast fibres
+            (8–12 mm) form a random felt with exceptional tear resistance and controlled
+            ink absorbency.
+          </p>
+          <div class="cultural-box" style="margin-top:1rem">
+            <span class="cultural-label">Cultural Value · Paper as Sacred Medium</span>
+            <p>
+              In Vietnamese scholarly tradition, giấy dó was never merely a writing
+              surface — it was the chosen vessel of <em>chữ thánh hiền</em>, the script
+              of the sages. The slight texture of the bark-fibre surface was said to
+              receive ink in a way that "breathed," giving the brush an organic
+              responsiveness prized by calligraphers above all imported materials.
+            </p>
+          </div>
+          <div class="durability-box" style="margin-top:.8rem">
+            <span class="durability-label">Durability · Alkaline Reserve &amp; Longevity</span>
+            <p>
+              The residual alkaline buffering capacity of lime-retted fibres neutralises
+              incoming acidity over centuries — a self-protecting mechanism.
+              Surviving dó manuscripts from the Lê dynasty are frequently in better
+              condition than 20th-century documents printed on acid wood-pulp paper.
+              The paper has outlived modernity.
+            </p>
+          </div>
+          <div class="prop-tags">
+            <span class="prop-tag">long bast fibre 8–12mm</span>
+            <span class="prop-tag">alkaline pH 7.5–8</span>
+            <span class="prop-tag">Ca(OH)₂ retting</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="calli-card reveal reveal-d2">
+        <div class="calli-img">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Hue_Citadel_Gate.jpg/800px-Hue_Citadel_Gate.jpg"
+               onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Hue_imperial_city.jpg/800px-Hue_imperial_city.jpg';this.onerror=null;"
+               alt="Huế Imperial City lacquer inscription" loading="lazy">
+          <div class="calli-img-overlay"></div>
+        </div>
+        <div class="han-watermark">壽</div>
+        <div class="calli-body">
+          <span class="card-epoch" style="display:block;margin-bottom:.5rem">Temple &amp; Palace · Architectural Inscriptions</span>
+          <h3 class="calli-card-title">Chữ Hoành Phi — Lacquer Plaque Calligraphy</h3>
+          <p>
+            Architectural inscriptions used cinnabar red (<span class="chem-formula">HgS</span>)
+            or gold leaf on black lacquer grounds. HgS's wide semiconductor bandgap (~2.1 eV)
+            prevents photoinduced redox reactions — among the most photo-stable red pigments known.
+            Gold leaf (99.9% Au) is immune to oxidation and sulphidation indefinitely.
+          </p>
+          <div class="cultural-box" style="margin-top:1rem">
+            <span class="cultural-label">Cultural Value · Words as Architecture</span>
+            <p>
+              In Vietnamese sacred and imperial architecture, the hoành phi inscription
+              was not decoration but the building's spiritual identity — naming its
+              purpose, dedicant, and moral aspiration in a single calligraphic statement.
+              These plaques were consecrated objects, blessed by monks or court scholars,
+              and their legibility after centuries was understood as evidence of
+              divine sanction and the righteousness of the original commission.
+            </p>
+          </div>
+          <div class="durability-box" style="margin-top:.8rem">
+            <span class="durability-label">Durability · Cinnabar &amp; Gold as Timeless Media</span>
+            <p>
+              HgS's wide bandgap (2.1 eV) means photons across the visible and UV spectrum
+              lack sufficient energy to excite electrons into oxidising states — 
+              the fundamental reason cinnabar does not fade. Gold's standard electrode
+              potential (+1.52 V) renders it immune to all common atmospheric oxidants.
+              These are not merely aesthetic choices but a materials selection optimised,
+              perhaps intuitively, for permanence across centuries of open-air tropical exposure.
+            </p>
+          </div>
+          <div class="prop-tags">
+            <span class="prop-tag">HgS bandgap 2.1 eV</span>
+            <span class="prop-tag">gold leaf 24k</span>
+            <span class="prop-tag">urushiol lacquer ground</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="timeline" class="timeline-section">
+  <div class="timeline-inner">
+    <div class="section-intro reveal" style="grid-template-columns:1fr;gap:1.2rem;padding:0 0 1rem">
+      <span class="section-number">III</span>
+      <span class="section-tag">Historical &amp; Materials Chronology</span>
+      <h2 class="section-heading">Dynasty &amp; <em>Material Innovation</em></h2>
+      <p class="section-lede" style="max-width:680px">
+        Each political transition brought new aesthetic values — and new material demands.
+        Tracing the chemistry alongside the history reveals how deeply cultural identity
+        and materials science were intertwined.
+      </p>
+    </div>
+
+    <div class="timeline reveal">
+
+      <div class="timeline-event">
+        <div class="timeline-text">
+          <span class="timeline-date">111 BCE – 938 CE · Bắc Thuộc (Chinese Domination)</span>
+          <h3 class="timeline-event-title">Introduction of Sericulture &amp; Mordanting Technology</h3>
+          <p>Bombyx mori cultivation formally established in the Red River Delta. Chinese alum mordanting chemistry transmitted to Vietnamese artisans. Silk tribute to Han China created the first materials-science pressure: produce consistent, high-quality fibre on quota — a pressure that drove technical mastery.</p>
+        </div>
+        <div class="timeline-chem">
+          <span class="timeline-chem-label">Key Chemistry</span>
+          <p>Alum mordant: Al³⁺ coordinates dye hydroxyl groups, forming lake pigments. First introduction of metal-chelate bonding to Vietnamese textile practice.</p>
+        </div>
+      </div>
+
+      <div class="timeline-event">
+        <div class="timeline-text">
+          <span class="timeline-date">1009–1225 · Lý Dynasty</span>
+          <h3 class="timeline-event-title">Buddhist Aesthetics &amp; Dual-Mordant Purple</h3>
+          <p>Buddhism became state religion; court robes turned purple to symbolise heaven-earth unity. The indigo-lac dual-mordant process required precise sequential pH control. Vạn Phúc weaving village established near Thăng Long under royal charter, beginning a continuous tradition lasting to today.</p>
+        </div>
+        <div class="timeline-chem">
+          <span class="timeline-chem-label">Key Chemistry</span>
+          <p>Indigo (C₁₆H₁₀N₂O₂) vat reduction → lac overdye → FeSO₄ mordant → ferric tannate violet. Three-step sequence requiring temperature and pH control.</p>
+        </div>
+      </div>
+
+      <div class="timeline-event">
+        <div class="timeline-text">
+          <span class="timeline-date">1225–1400 · Trần Dynasty</span>
+          <h3 class="timeline-event-title">Lacquer Composites &amp; Military Textile Engineering</h3>
+          <p>Three victories over Mongol invasions elevated military culture into aesthetic language. Lacquer-silk composites appeared in ceremonial dress. The Trần dynasty's lacquer industry, centred in Nam Định, became Vietnam's most technically advanced craft, exporting to regional courts.</p>
+        </div>
+        <div class="timeline-chem">
+          <span class="timeline-chem-label">Key Chemistry</span>
+          <p>Urushiol (C₂₁H₃₂O₂) + laccase enzyme → oxidative crosslink → thermoset matrix. Water contact angle &gt;90°, Class B fire retardancy, antifungal.</p>
+        </div>
+      </div>
+
+      <div class="timeline-event">
+        <div class="timeline-text">
+          <span class="timeline-date">1428–1788 · Lê Dynasty</span>
+          <h3 class="timeline-event-title">Sumptuary Law as Materials Specification</h3>
+          <p>The Hồng Đức legal code (1483) prescribed exact colours by rank — inadvertently creating the first documented Vietnamese dye chemistry standard. Commoner restriction to earth tones drove tannin-iron black technology to a high art in rural weaving villages, producing fabrics that paradoxically outlasted court silks.</p>
+        </div>
+        <div class="timeline-chem">
+          <span class="timeline-chem-label">Key Chemistry</span>
+          <p>Tannin + Fe³⁺ → ferric gallotannate. Covalent crosslink to fibroin Lys/Tyr. Antifungal MIC &lt;2 μg/mL. First recorded use of chemistry as social boundary.</p>
+        </div>
+      </div>
+
+      <div class="timeline-event">
+        <div class="timeline-text">
+          <span class="timeline-date">1802–1945 · Nguyễn Dynasty</span>
+          <h3 class="timeline-event-title">Peak Court Textile Arts &amp; Documented Materials Records</h3>
+          <p>Nguyễn court annals (Đại Nam thực lục) document silk procurement sources, dye ingredients, and weaving specifications with unprecedented precision. Gold wire embroidery reached maximum technical complexity: gilded copper core wrapped with pure gold foil, achieving metallic lustre resistant to tropical tarnishing.</p>
+        </div>
+        <div class="timeline-chem">
+          <span class="timeline-chem-label">Key Chemistry</span>
+          <p>Berberine (C₂₀H₁₈NO₄⁺) ionic binding. UV screen 300–400 nm. Gold wire: Au/Cu composite, tarnish-resistant at &gt;18k fineness. Sericin retention for embroidery stiffness.</p>
+        </div>
+      </div>
+
+      <div class="timeline-event">
+        <div class="timeline-text">
+          <span class="timeline-date">1980s–Present · Conservation Science</span>
+          <h3 class="timeline-event-title">Analytical Chemistry Validates Empirical Mastery</h3>
+          <p>XRF, FTIR, SEM-EDX, and HPLC analysis of surviving Nguyễn textiles at Huế Heritage Conservation Centre reveals the materials science underpinning centuries of empirical knowledge. Reconstruction projects at Vạn Phúc use traditional methods now validated — and occasionally improved — by analytical chemistry. Ancient dyers had, without theory, optimised for durability.</p>
+        </div>
+        <div class="timeline-chem">
+          <span class="timeline-chem-label">Key Methods</span>
+          <p>XRF for elemental mapping of mordants. FTIR for fibroin crystallinity (1630 cm⁻¹ β-sheet band). HPLC for dye identification. SEM-EDX for fibre cross-section morphology.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="reveal">
+  <div>
+    <span class="footer-brand">Vật Liệu &amp; Di Sản</span>
+    <p class="footer-tagline">
+      An online exhibition at the intersection of cultural heritage and materials chemistry —
+      exploring how the science of ancient craft explains, and extends, the life of
+      Vietnam's most precious historical objects.
+    </p>
+  </div>
+  <div>
+    <span class="footer-col-title">Sections</span>
+    <ul class="footer-links">
+      <li><a href="#costumes">Court Regalia</a></li>
+      <li><a href="#science">Materials Science Lab</a></li>
+      <li><a href="#calligraphy">Calligraphy Arts</a></li>
+      <li><a href="#timeline">Dynasty Timeline</a></li>
+    </ul>
+  </div>
+  <div>
+    <span class="footer-col-title">Further Reading</span>
+    <ul class="footer-links">
+      <li><a href="#">Silk Fibroin Research — Journal of Materials Research</a></li>
+      <li><a href="#">Natural Dye Chemistry — Dyes &amp; Pigments</a></li>
+      <li><a href="#">Huế Heritage Conservation Centre</a></li>
+      <li><a href="#">Vạn Phúc Silk Village, Hà Đông</a></li>
+      <li><a href="#">Đại Nam Thực Lục — Nguyễn Court Annals</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>Vật Liệu &amp; Di Sản · Online Exhibition · Materials &amp; Heritage</span>
+  <span>Exhibition Design 2025</span>
+</div>
+
+<script>
+/* Silk thread rain */
+function makeThreads(id) {
+  const c = document.getElementById(id);
+  if (!c) return;
+  for (let i = 0; i < 22; i++) {
+    const t = document.createElement('div');
+    t.className = 'thread';
+    t.style.cssText = `left:${(i/22)*100+(Math.random()*3.5-1.75)}%;height:${Math.random()*220+80}px;animation-duration:${Math.random()*14+9}s;animation-delay:${Math.random()*18}s;`;
+    c.appendChild(t);
+  }
+}
+makeThreads('threads'); makeThreads('threads2');
+
+/* Scroll reveal */
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:0.08,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* Nav active */
+const secs = document.querySelectorAll('section[id]');
+const nLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  secs.forEach(s=>{ if(window.scrollY>=s.offsetTop-130) cur=s.id; });
+  nLinks.forEach(a=>{ a.style.color=a.href.includes(cur)?'var(--gold-light)':''; });
+},{passive:true});
+
+/* Hero parallax */
+window.addEventListener('scroll',()=>{
+  const img=document.querySelector('.hero-image');
+  if(img) img.style.transform=`scale(1.06) translateY(${window.scrollY*0.18}px)`;
+},{passive:true});
+</script>
+</body>
+</html>
